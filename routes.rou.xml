@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <vType id="type1" accel="0.8" decel="4.5" sigma="0.5" length="5" maxSpeed="70"/>
+
+    <route id="route_1" color="0,1,0" edges="E0 E1"/>
+    <route id="route_2" color="1,0,0" edges="E2 E1"/>
+    <route id="route_3" color="0,0,1" edges="E3 E1"/>
+
+    <!-- Individual vehicles for immediate start -->
+    <vehicle id="veh_1" type="type1" route="route_1" depart="5" color="0,1,0"/>
+    <vehicle id="veh_2" type="type1" route="route_2" depart="5" color="1,0,0"/>
+    <vehicle id="veh_3" type="type1" route="route_3" depart="5" color="0,0,1"/>
+
+    <!-- Flows sorted by begin time (CRITICAL FIX) -->
+    <flow id="flow_1" begin="10" end="500" number="200" route="route_1" type="type1" color="0,1,0" departLane="free"/>
+    <flow id="flow_2" begin="20" end="600" number="300" route="route_2" type="type1" color="1,0,0" departLane="free"/>
+    <flow id="flow_3" begin="30" end="700" number="250" route="route_3" type="type1" color="0,0,1" departLane="free"/>
+
+    <!-- Additional heavy traffic flows for better demonstration -->
+    <flow id="flow_1b" begin="100" end="800" number="400" route="route_1" type="type1" color="0,1,0" departLane="free"/>
+    <flow id="flow_2b" begin="150" end="900" number="500" route="route_2" type="type1" color="1,0,0" departLane="free"/>
+    <flow id="flow_3b" begin="200" end="1000" number="350" route="route_3" type="type1" color="0,0,1" departLane="free"/>
+
+</routes>
